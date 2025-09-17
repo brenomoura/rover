@@ -74,10 +74,6 @@ func (r *Rover) processStaticDirectionInstruction(staticDirection string) {
 	case LeftDirection:
 		newOrientationIndex := (currentOrientationIndex - 1 + len(Orientations)) % len(Orientations)
 		newOrientation := Orientations[newOrientationIndex]
-		// println(r.X)
-		// println(r.Y)
-		// println(r.Y)
-		// println(newOrientation)
 		r.Orientation = newOrientation
 	case RightDirection:
 		newOrientationIndex := (currentOrientationIndex + 1) % len(Orientations)

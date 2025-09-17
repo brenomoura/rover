@@ -10,6 +10,8 @@ This project is a command-line application that simulates the navigation of Mars
 
 ## Usage
 
+> **Prerequisite:** Ensure [Go](https://golang.org/doc/install) is installed on your system.
+
 Build the CLI:
 
 ```sh
@@ -20,6 +22,12 @@ Run the CLI with an input file:
 
 ```sh
 ./rover-cli -f testdata/input.txt
+```
+
+Or run directly without building:
+
+```sh
+go run cmd/cli/main.go -f testdata/input.txt
 ```
 
 Expected output:
@@ -62,3 +70,42 @@ internal/service/       # Navigation service
 testdata/input.txt      # Example input file
 ```
 
+## Makefile Commands
+
+The following commands are available via the Makefile (ensure [Docker](https://docs.docker.com/get-docker/) and [Make](https://www.gnu.org/software/make/) are installed to use these commands):
+
+| Command             | Description                                      |
+|---------------------|--------------------------------------------------|
+| `make build`        | Build the CLI binary to `bin/cli`                |
+| `make run`          | Run the CLI using the binary with the example input file          |
+| `make test.all`     | Run all unit and integration tests               |
+| `make docker.build` | Build the Docker image `rover-project`           |
+| `make docker.test`  | Run the CLI in Docker with example input         |
+
+
+### Examples
+
+Build the project:
+```sh
+make build
+```
+
+Run the CLI:
+```sh
+make run
+```
+
+Run all tests:
+```sh
+make test.all
+```
+
+Build Docker image:
+```sh
+make docker.build
+```
+
+Test in Docker:
+```sh
+make docker.test
+```
