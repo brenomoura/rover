@@ -34,7 +34,7 @@ func TestNavigationService(t *testing.T) {
 		rovers := []domain.Rover{rover1, rover2}
 		ns := service.NewNavigationService()
 
-		err := ns.Navigate(&rovers)
+		err := ns.Navigate(rovers)
 
 		if err != nil {
 			t.Errorf("expected no error, got %v", err)

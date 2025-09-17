@@ -12,17 +12,15 @@ func NewNavigationService() *NavigationService {
 	return &NavigationService{}
 }
 
-func (s *NavigationService) Navigate(rovers *[]domain.Rover) error {
-	for i := range *rovers {
-		rover := &(*rovers)[i]
-		for j := 0; j < len(rover.Instructions); j++ {
+func (s *NavigationService) Navigate(rovers []domain.Rover) error {
+	for i := range rovers {
+		rover := &rovers[i]
+
+		for !rover.AllInstructionsDone {
 			rover.Step()
-			if rover.AllInstructionsDone {
-				position := rover.GetCurrentPostionString()
-				fmt.Println(position)
-				break
-			}
 		}
+
+		fmt.Println(rover.GetCurrentPostionString())
 	}
 	return nil
 }

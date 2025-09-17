@@ -27,7 +27,7 @@ func main() {
 		return
 	}
 
-	err = navigationService.Navigate(rovers)
+	err = navigationService.Navigate(*rovers)
 	if err != nil {
 		fmt.Println("Error navigating:", err)
 		return
