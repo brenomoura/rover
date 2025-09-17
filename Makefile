@@ -2,7 +2,7 @@ build:
 	go build -o bin/cli ./cmd/cli
 
 run:
-	./rover-cli -f testdata/input.txt
+	./bin/cli -f testdata/input.txt
 
 test.all:
 	go test -v ./...
