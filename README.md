@@ -77,7 +77,7 @@ The following commands are available via the Makefile (ensure [Docker](https://d
 | Command             | Description                                      |
 |---------------------|--------------------------------------------------|
 | `make build`        | Build the CLI binary to `bin/cli`                |
-| `make run`          | Run the CLI using the binary with the example input file          |
+| `make run`          | Run the CLI using the binary with the example input file (Necessary to run `make build` before)         |
 | `make test.all`     | Run all unit and integration tests               |
 | `make docker.build` | Build the Docker image `rover-project`           |
 | `make docker.test`  | Run the CLI in Docker with example input         |
